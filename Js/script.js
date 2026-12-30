@@ -35,6 +35,7 @@ if (menuToggle && navLinks) {
 // 2. ANIMATED PROFESSIONAL TITLES
 // =================================
 
+// Typing Animation
 const roles = [
     "Python Full Stack Developer",
     "Machine Learning Engineer",
@@ -49,42 +50,32 @@ let charIndex = 0;
 let isDeleting = false;
 
 function typeEffect() {
-
     const currentRole = roles[roleIndex];
 
     typingText.textContent = currentRole.substring(0, charIndex);
 
     if (!isDeleting && charIndex < currentRole.length) {
-
         charIndex++;
         setTimeout(typeEffect, 80);
-
-    } else if (!isDeleting) {
-
+    } 
+    else if (!isDeleting && charIndex === currentRole.length) {
         isDeleting = true;
-        setTimeout(typeEffect, 1500);
-
-    } else if (charIndex > 0) {
-
+        setTimeout(typeEffect, 2000);
+    } 
+    else if (isDeleting && charIndex > 0) {
         charIndex--;
         setTimeout(typeEffect, 40);
-
-    } else {
-
+    } 
+    else {
         isDeleting = false;
         roleIndex = (roleIndex + 1) % roles.length;
-
         setTimeout(typeEffect, 300);
     }
 }
 
-if (typingText &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
+if (typingText) {
     typeEffect();
-
 }
-
 // =========================================
 // CONTACT FORM FUNCTIONALITY
 // =========================================
